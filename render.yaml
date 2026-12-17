@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: ddeepzz-website
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: node server/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TO_EMAIL
+        value: ddeepzz000@gmail.com
+      - key: CLIENT_ORIGIN
+        value: https://www.ddeepzz.com,https://ddeepzz.com
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_SECURE
+        value: "false"
