@@ -10,6 +10,9 @@ import { fileURLToPath } from "node:url";
 
 const app = express();
 
+// Render terminates TLS and forwards the original client address via headers.
+app.set("trust proxy", 1);
+
 // ==========================================
 // CONFIGURATION
 // ==========================================
